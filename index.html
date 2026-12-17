@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibos Paper reel trace</title>
+<meta name="claude:search" content="Case study page by Propulsion for Kibos Paper and Packaging in Kisumu, Kenya: a QR-labelled reel tracking system that follows every paper reel from the gate to the invoice. Dark page with orange accents in Propulsion's website style. Explains the problem, what was built, a reel's day in eight steps, what the manager sees, before-and-after results, a night-shift moisture and yield finding, an approximate money scale, and how the project ran. Also called the Kibos case study or reel ledger story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: Propulsion website theme. Near-black ground, charcoal cards with hairline borders, one orange accent, orange mono eyebrows, light grotesque headings, grey body. Single dark theme by choice. Layout: centered 1140px column, big quiet headings, card grids. */
+:root{--bg:#121212;--card:#1a1a1a;--card2:#202020;--line:#2a2a2a;--line2:#363636;--white:#ffffff;--grey:#a3a3a3;--dim:#6b6b6b;--orange:#ff6a21;--orange-soft:rgba(255,106,33,.10);--peach:#ffd7a1;--green:#5fcf8a;--red:#ff7b6b;--sans:"Figtree","Satoshi",system-ui,sans-serif;--mono:"Cousine",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--grey);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--white);font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:500;padding:12px 22px;border-radius:999px;border:1px solid var(--line2);color:var(--white);text-decoration:none;background:transparent}
+.pill.solid{background:var(--white);color:#111;border-color:var(--white)}
+.pill:hover{border-color:var(--orange)}
+section{padding:96px 0}
+.lead{font-size:1.15rem;max-width:40em}
+@media (max-width:720px){section{padding:64px 0}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.9);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;color:var(--white);text-decoration:none}
+.logo svg{height:26px;width:auto;display:block}
+.crumb{font-size:.9rem;color:var(--grey)}.crumb b{color:var(--white);font-weight:500}
+@media (max-width:720px){.crumb span{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="https://propulsion.world" aria-label="Propulsion"><svg class="plogo" viewBox="0 452 930 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M98.52,460.78H17.08c37.53,18.77,50.12,66.18,26.85,101.09l-11.16,16.74C25.47,589.56,13.17,596.14,0,596.14h0v23.08h23.08c0-13.17,6.58-25.47,17.54-32.77l16.74-11.16c34.91-23.28,82.33-10.68,101.09,26.85v-81.44c0-33.09-26.83-59.92-59.92-59.92Z"/><path fill="currentColor" d="M198.05,590.1v-98.28h45.26c10.92,0,19.39,2.73,25.42,8.19,6.02,5.46,9.04,12.96,9.04,22.51s-3.01,16.95-9.04,22.45c-6.03,5.5-14.5,8.25-25.42,8.25h-28.39v36.88h-16.86ZM214.92,538.78h27.42c6.07,0,10.68-1.46,13.83-4.37,3.15-2.91,4.73-6.87,4.73-11.89s-1.58-9.08-4.73-11.95c-3.16-2.87-7.76-4.31-13.83-4.31h-27.42v32.52Z"/><path fill="currentColor" d="M295.6,590.1v-56.17h-8.37v-16.62h17.23v13.95h5.1c1.94-4.77,5.04-8.41,9.28-10.92,4.25-2.51,9.12-3.76,14.62-3.76h6.07v14.19h-6.79c-6.87,0-12.07,1.98-15.59,5.95-3.52,3.96-5.28,9.26-5.28,15.89v37.49h-16.26Z"/><path fill="currentColor" d="M381.87,591.56c-7.69,0-14.38-1.56-20.08-4.67-5.7-3.11-10.13-7.5-13.29-13.16-3.16-5.66-4.73-12.33-4.73-20.02s1.56-14.36,4.67-20.02c3.11-5.66,7.54-10.05,13.29-13.16,5.74-3.11,12.5-4.67,20.26-4.67s14.6,1.54,20.26,4.61c5.66,3.07,10.03,7.44,13.1,13.1,3.07,5.66,4.61,12.38,4.61,20.14s-1.56,14.38-4.67,20.08c-3.12,5.7-7.5,10.09-13.16,13.16-5.66,3.07-12.42,4.61-20.26,4.61ZM381.87,577.24c6.87,0,12.19-2.1,15.96-6.31,3.76-4.2,5.64-9.99,5.64-17.35s-1.88-13.1-5.64-17.23c-3.76-4.13-9.08-6.19-15.96-6.19s-12.09,2.08-15.89,6.25c-3.81,4.17-5.7,9.89-5.7,17.17s1.9,13.15,5.7,17.35c3.8,4.21,9.1,6.31,15.89,6.31Z"/><path fill="currentColor" d="M438.05,619.22v-85.29h-8.37v-16.62h17.23v11.53h5.09c2.43-4.2,5.78-7.42,10.07-9.64,4.29-2.22,9.42-3.34,15.41-3.34,7.35,0,13.6,1.56,18.74,4.67,5.13,3.11,9.06,7.5,11.77,13.16,2.71,5.66,4.06,12.33,4.06,20.02s-1.31,14.38-3.94,20.08c-2.63,5.7-6.43,10.09-11.41,13.16-4.97,3.07-10.94,4.61-17.9,4.61-5.5,0-10.29-1.07-14.38-3.22-4.09-2.14-7.22-5.2-9.4-9.16h-.49v40.04h-16.5ZM474.56,577.36c6.79,0,11.99-2.1,15.59-6.31,3.59-4.2,5.4-9.99,5.4-17.35s-1.8-13.14-5.4-17.35c-3.6-4.21-8.8-6.31-15.59-6.31-6.07,0-10.92,1.74-14.56,5.22-3.64,3.48-5.46,8.17-5.46,14.08v8.73c0,5.91,1.82,10.6,5.46,14.07,3.64,3.48,8.49,5.22,14.56,5.22Z"/><path fill="currentColor" d="M556.22,591.44c-9.7,0-17.25-2.63-22.62-7.89-5.38-5.26-8.07-12.42-8.07-21.48v-44.77h16.5v41.5c0,5.99,1.54,10.49,4.61,13.53,3.07,3.03,7.64,4.55,13.71,4.55s11.06-1.62,14.5-4.85c3.44-3.23,5.16-7.76,5.16-13.59v-41.13h16.5v56.18h8.37v16.62h-17.11v-11.52h-5.09c-2.75,4.21-6.27,7.4-10.56,9.58-4.29,2.18-9.59,3.28-15.9,3.28Z"/><path fill="currentColor" d="M619.8,590.1v-101.92h16.5v101.92h-16.5Z"/><path fill="currentColor" d="M684.83,591.56c-10.36,0-18.52-2.16-24.51-6.49-5.99-4.33-9.26-10.38-9.83-18.14h16.14c.56,3.97,2.39,6.92,5.46,8.86,3.07,1.94,7.52,2.91,13.35,2.91,10.03,0,15.04-2.99,15.04-8.98,0-2.43-.77-4.33-2.3-5.7-1.54-1.37-4.09-2.39-7.64-3.03l-16.14-3.03c-14-2.67-20.99-9.3-20.99-19.9,0-6.8,2.67-12.19,8.01-16.2,5.34-4,12.66-6.01,21.96-6.01s16.84,2.06,22.39,6.19c5.54,4.12,8.63,9.87,9.28,17.23h-15.9c-.89-3.72-2.65-6.47-5.28-8.25-2.63-1.78-6.41-2.67-11.34-2.67-4.37,0-7.73.73-10.07,2.18-2.35,1.46-3.52,3.56-3.52,6.31,0,2.02.74,3.66,2.24,4.92,1.49,1.25,3.86,2.2,7.09,2.85l16.26,3.16c7.36,1.38,12.74,3.74,16.14,7.1,3.4,3.36,5.09,7.87,5.09,13.53,0,7.28-2.67,12.96-8.01,17.05-5.34,4.09-12.99,6.13-22.93,6.13Z"/><path fill="currentColor" d="M737.61,508.57c-2.59,0-4.81-.91-6.67-2.73-1.86-1.82-2.79-4.06-2.79-6.73s.91-4.81,2.73-6.67c1.82-1.86,4.06-2.79,6.73-2.79s4.81.91,6.67,2.73c1.86,1.82,2.79,4.06,2.79,6.73s-.91,4.81-2.73,6.67c-1.82,1.86-4.07,2.79-6.73,2.79ZM729.36,590.1v-72.8h16.5v72.8h-16.5Z"/><path fill="currentColor" d="M798.52,591.56c-7.69,0-14.38-1.56-20.08-4.67-5.7-3.11-10.13-7.5-13.29-13.16-3.15-5.66-4.73-12.33-4.73-20.02s1.56-14.36,4.67-20.02c3.12-5.66,7.54-10.05,13.29-13.16,5.74-3.11,12.5-4.67,20.27-4.67s14.6,1.54,20.26,4.61c5.66,3.07,10.03,7.44,13.1,13.1,3.07,5.66,4.61,12.38,4.61,20.14s-1.56,14.38-4.67,20.08c-3.12,5.7-7.5,10.09-13.17,13.16-5.66,3.07-12.42,4.61-20.26,4.61ZM798.52,577.24c6.87,0,12.2-2.1,15.96-6.31,3.76-4.2,5.64-9.99,5.64-17.35s-1.88-13.1-5.64-17.23c-3.76-4.13-9.08-6.19-15.96-6.19s-12.09,2.08-15.89,6.25c-3.8,4.17-5.7,9.89-5.7,17.17s1.9,13.15,5.7,17.35c3.8,4.21,9.1,6.31,15.89,6.31Z"/><path fill="currentColor" d="M854.69,590.1v-56.17h-8.37v-16.62h17.23v11.53h5.09c2.59-4.13,6.05-7.3,10.38-9.52,4.32-2.22,9.56-3.34,15.72-3.34,9.7,0,17.29,2.73,22.75,8.19,5.46,5.46,8.19,12.76,8.19,21.9v44.04h-16.5v-41.13c0-5.99-1.6-10.56-4.79-13.71-3.2-3.15-7.91-4.73-14.14-4.73s-10.96,1.58-14.19,4.73c-3.23,3.16-4.85,7.73-4.85,13.71v41.13h-16.5Z"/></svg></a>
+    <span class="crumb"><span>Work · </span><b>Kibos Paper and Packaging</b></span>
+    <a class="pill" href="https://propulsion.world" style="padding:9px 18px;font-size:.88rem">Talk to us</a>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{padding:16px 16px 0}
+.hero-box{position:relative;overflow:hidden;border-radius:24px;background:#ff6a21;min-height:560px;display:grid;place-items:center;text-align:center;padding:96px 24px 110px}
+.hero-box::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 35%,rgba(255,220,180,.55),rgba(255,106,33,0) 70%),radial-gradient(90% 60% at 50% 110%,rgba(18,18,18,.95),rgba(18,18,18,0) 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 46px)}
+.hero-box>*{position:relative}
+.hero .tag{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;font-size:.9rem;background:rgba(255,255,255,.08)}
+.hero h1{font-size:clamp(2.6rem,1.5rem + 5vw,5rem);font-weight:500;margin-top:22px;letter-spacing:-.03em;color:#fff}
+.hero p{color:rgba(255,255,255,.9);font-size:1.2rem;max-width:36em;margin:22px auto 0}
+.hero .small{font-size:.9rem;color:rgba(255,255,255,.75);margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-64px auto 0;max-width:1000px;position:relative;z-index:2;padding:0 24px}
+.stat{padding:26px 26px 22px;background:var(--card);border:1px solid var(--line2);border-radius:18px;text-align:left}
+.stat .v{color:var(--white);font-size:2.6rem;font-weight:500;letter-spacing:-.03em;line-height:1}
+.stat .v small{font-size:1.1rem;color:var(--grey);font-weight:400;margin-left:4px}
+.stat p{margin:8px 0 0;font-size:.95rem}
+@media (max-width:720px){.hero-box{min-height:0;padding:72px 20px 96px}.stats{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+  <div class="hero-box">
+    <div>
+      <span class="tag">Case study · Kibos Paper and Packaging, Kisumu, Kenya</span>
+      <h1>Every reel got a name.<br>The whole plant could see it.</h1>
+      <p>A paper mill was losing track of its own reels between the gate, the lab, the machines and the lorry. We gave each reel one sticker with one number, scanned at every step. Now anyone can ask "where is this reel?" and get an answer in seconds.</p>
+      <p class="small">Built and installed by Propulsion · Runs on the plant's own server</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">3<small>min</small></div><p>to register a reel and print its label. It used to take 8 to 12.</p></div>
+    <div class="stat"><div class="v">&lt;1<small>min</small></div><p>to find a reel's full history. It used to take up to 40, sometimes the next shift.</p></div>
+    <div class="stat"><div class="v">0</div><p>reels sent out twice since the system went live. The scanner refuses it.</p></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.about h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.8rem);margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.facts .card{padding:18px}.facts .k{font-size:.8rem;color:var(--dim)}.facts .d{color:var(--white);margin-top:6px;font-size:.98rem}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+</style>
+<section class="about">
+  <div class="wrap">
+    <div><p class="eyebrow">The company</p><h2>A paper plant inside a sugar group.</h2></div>
+    <div>
+      <p class="lead" style="margin:0">Kibos Paper and Packaging makes paper, cartons and bags in Kisumu, Kenya. It is part of the Kibos Sugar group. The paper comes off the machine as very large rolls called reels. Those reels then go to the lab for testing, into the warehouse, to the carton and bag machines, or out to customers. Thousands of tonnes move through the yard every month.</p>
+      <div class="facts">
+        <div class="card"><div class="k">Running since</div><div class="d">July 2017</div></div>
+        <div class="card"><div class="k">What moves</div><div class="d">Large paper reels, and the smaller reels cut from them</div></div>
+        <div class="card"><div class="k">Accounting system</div><div class="d">Oracle, run by the group. We did not replace it.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.problem h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.ba .card{padding:28px}
+.ba .card.after{border-color:rgba(255,106,33,.6);box-shadow:0 0 0 1px rgba(255,106,33,.15),0 30px 80px -40px rgba(255,106,33,.35)}
+.ba h3{font-size:1.3rem;font-weight:500}
+.ba .sub{font-size:.9rem;color:var(--dim);margin-top:4px}
+.ba ul{list-style:none;margin:22px 0 0;padding:0}
+.ba li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:1rem}
+.ba li svg{width:16px;height:16px;margin-top:5px}
+.x{color:var(--grey)}.ok{color:var(--white)}
+@media (max-width:860px){.ba{grid-template-columns:1fr}}
+</style>
+<section class="problem" id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>The stock was real. The stock sheet was a guess.</h2>
+    <p class="lead">Nobody was careless. The paperwork just could not keep up with reels that move all day. One reel, two ways:</p>
+    <div class="ba">
+      <article class="card before">
+        <h3>Before</h3><p class="sub">A reel's life on paper and memory</p>
+        <ul>
+          <li class="x"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg><span>The same reel had two different numbers: one from the paper machine, one from the store. After cutting, four reels could share one number.</span></li>
+          <li class="x"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg><span>Machines took reels during the shift. The stock book heard about it that evening, or never. About 3 in 10 moves were not written down.</span></li>
+          <li class="x"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg><span>The delivery note was typed from memory. Finance typed it again for the invoice. A reel could leave twice.</span></li>
+          <li class="x"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg><span>Finding one reel's history took 20 to 40 minutes of asking around. Counting a bay took most of a shift.</span></li>
+          <li class="x"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg><span>The monthly stock difference was an argument, not a number.</span></li>
+        </ul>
+      </article>
+      <article class="card after">
+        <h3 style="color:var(--orange)">After</h3><p class="sub">A reel's life on one sticker</p>
+        <ul>
+          <li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="#ff6a21" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Every reel gets one permanent number on a QR sticker the moment it arrives. The old machine number is kept, but only as a note.</span></li>
+          <li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="#ff6a21" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>Every move is a scan: into the lab, onto a rack, to a machine, through the cutter, onto a lorry. Stock updates the second it happens.</span></li>
+          <li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="#ff6a21" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>The delivery note is built by scanning. The invoice is built from the note. Nobody types the reel list, ever.</span></li>
+          <li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="#ff6a21" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>A reel that already left, or that the lab rejected, cannot be scanned onto a lorry. The scanner says no and says why.</span></li>
+          <li class="ok"><svg viewBox="0 0 16 16" fill="none" stroke="#ff6a21" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><span>The manager sees the whole plant on one page every morning, without calling the store.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.idea{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idea .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.idea h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.idea ol{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.idea li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.idea li b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);color:var(--orange);font-family:var(--mono);font-size:.8rem;font-weight:400}
+.idea li span strong{color:var(--white);font-weight:500;display:block}
+.sticker{background:#fbf8f1;color:#17161a;border-radius:10px;padding:26px;transform:rotate(-2deg);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);max-width:440px;margin:0 auto;position:relative}
+.sticker::after{content:"";position:absolute;inset:8px;border:1px dashed #cfc6b8;border-radius:5px;pointer-events:none}
+.sticker .top{display:flex;justify-content:space-between;gap:16px}
+.sticker .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#766d5f}
+.sticker .id{font-family:var(--mono);font-size:2rem;margin-top:6px}
+.sticker .qr svg{width:116px;height:116px;display:block}
+.sticker dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:.95rem}.sticker dt{color:#766d5f}.sticker dd{margin:0;font-family:var(--mono)}
+.sticker .foot{margin-top:14px;font-size:.78rem;color:#766d5f}
+.try{margin:26px auto 0;max-width:440px;display:grid;gap:8px;font-size:.9rem}
+.try input{width:100%;accent-color:var(--orange)}
+.try .row{display:flex;justify-content:space-between}
+.try .row b{color:var(--white);font-weight:500;font-family:var(--mono)}
+.ok-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(95,207,138,.14);color:var(--green);font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:860px){.idea .wrap{grid-template-columns:1fr}}
+</style>
+<section class="idea" id="idea">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">The whole idea</p>
+      <h2>One sticker. One number. Scanned at every step.</h2>
+      <p class="lead" style="margin-top:18px">That is the entire system, and it is why it works. The QR code holds nothing but the reel's number. Weight, grade and owner live in the system, so if a weight is corrected later, the sticker on the reel is still right.</p>
+      <ol>
+        <li><b>1</b><span><strong>The reel arrives.</strong> A clerk types what it is. The system gives it a number and prints the sticker before the reel is put down.</span></li>
+        <li><b>2</b><span><strong>Everyone scans the same sticker.</strong> The lab, the store, the machines, the cutter, dispatch. Nobody opens a second record.</span></li>
+        <li><b>3</b><span><strong>The paperwork writes itself.</strong> The delivery note is the scans. The invoice is the note plus a price. Finance's Oracle system gets what it always got, without the retyping.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="sticker" aria-label="Example reel sticker">
+        <div class="top">
+          <div><div class="lbl">Kibos Paper · reel</div><div class="id">KP-24081</div><div style="font-size:.9rem;color:#514a40;margin-top:2px" id="s-grade">Brown kraft · 175 gsm</div></div>
+          <div class="qr" id="qr"></div>
+        </div>
+        <dl><dt>Weight</dt><dd id="s-kg">1,840 kg</dd><dt>From</dt><dd>Paper machine 1</dd><dt>Received</dt><dd>3 Dec 2026</dd><dt>Machine ref</dt><dd style="color:#766d5f">JR-19-4412 · note only</dd></dl>
+        <div class="foot">The code says <span class="num">KP-24081</span>. Nothing else.</div>
+      </div>
+      <div class="try">
+        <div class="row"><span>Try it: correct the weight</span><b id="try-out">1,840 kg</b></div>
+        <input id="try-kg" type="range" min="1600" max="2000" step="2" value="1840" aria-label="Reel weight">
+        <div class="row"><span style="color:var(--dim)">The sticker and its code</span><span class="ok-tag" id="try-tag">unchanged</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.day h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.track{position:relative;margin-top:48px}
+.track::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(90deg,var(--line2),var(--orange) 50%,var(--line2))}
+.stepsg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.stepc{padding:0 0 4px}
+.stepc .dot{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;color:var(--orange);font-family:var(--mono);font-size:.78rem}
+.stepc .card{padding:22px;margin-top:16px;min-height:230px;transition:border-color .2s,transform .2s}
+.stepc .card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.stepc .where{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.stepc h3{font-size:1.2rem;margin-top:8px}
+.stepc p{margin:10px 0 0;font-size:.95rem}
+.stepc .rule{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--peach)}
+@media (max-width:980px){.stepsg{grid-template-columns:repeat(2,1fr)}.track::before{display:none}}
+@media (max-width:560px){.stepsg{grid-template-columns:1fr}}
+</style>
+<section class="day" id="day">
+  <div class="wrap">
+    <p class="eyebrow">A reel's day</p>
+    <h2>Eight scans, from the gate to the invoice.</h2>
+    <p class="lead">This is what actually happens on the floor now. Each step is one scan at the desk that person already works at.</p>
+    <div class="track">
+      <div class="stepsg">
+        <div class="stepc"><div class="dot">01</div><div class="card"><div class="where">Gate</div><h3>Register and print</h3><p>The clerk enters the weight, the grade and who sent it. The system gives the reel its number and prints the sticker.</p><div class="rule">3 minutes, not 12.</div></div></div>
+        <div class="stepc"><div class="dot">02</div><div class="card"><div class="where">Lab</div><h3>Test and release</h3><p>The lab scans the sticker and records the test results. It either releases the reel or blocks it.</p><div class="rule">A blocked reel stays visible. It just cannot leave.</div></div></div>
+        <div class="stepc"><div class="dot">03</div><div class="card"><div class="where">Warehouse</div><h3>Put on a rack</h3><p>One scan into a bay and rack. Stock updates right then, not at the end of the shift.</p><div class="rule">The stock sheet is always today's.</div></div></div>
+        <div class="stepc"><div class="dot">04</div><div class="card"><div class="where">Machines</div><h3>Issue to production</h3><p>The carton or bag line scans the reel and takes it. The system knows who gave it, who took it, and when.</p><div class="rule">A move inside the plant is not a sale.</div></div></div>
+        <div class="stepc"><div class="dot">05</div><div class="card"><div class="where">Cutter</div><h3>Cut into smaller reels</h3><p>The big reel is scanned. Each smaller reel gets its own number and sticker. The trim is weighed too.</p><div class="rule">The weights must add up, within 2%.</div></div></div>
+        <div class="stepc"><div class="dot">06</div><div class="card"><div class="where">Dispatch</div><h3>Scan onto the lorry</h3><p>Dispatch opens the customer's order and scans reels onto the delivery note. The note fills itself in.</p><div class="rule">Wrong grade, already gone, or blocked: the scanner says no.</div></div></div>
+        <div class="stepc"><div class="dot">07</div><div class="card"><div class="where">Finance</div><h3>Add the price</h3><p>The invoice is made from the delivery note. Finance types only the price per kilo. Everything else is already there.</p><div class="rule">One note, one invoice. Never twice.</div></div></div>
+        <div class="stepc"><div class="dot">08</div><div class="card"><div class="where">Stock count</div><h3>Walk the bay</h3><p>A team scans what is on the racks. The system lists what is missing, what is extra, and what is in the wrong place.</p><div class="rule">A morning, not a whole shift.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.morning{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.morning h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.screen{margin-top:40px;border:1px solid var(--line2);border-radius:22px;background:var(--bg);overflow:hidden;box-shadow:0 40px 100px -50px rgba(0,0,0,.9)}
+.screen .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+.screen .bar i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:inline-block}
+.screen .body{padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .k{font-size:.74rem;color:var(--dim)}.tile .v{color:var(--white);font-size:1.3rem;font-weight:500;margin-top:4px;letter-spacing:-.02em}.tile .s{font-size:.76rem;color:var(--grey)}
+.tile.warn .v{color:var(--orange)}
+.chart{margin-top:18px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--dim)}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--dim);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.todo h4{margin:0;color:var(--white);font-weight:500;font-size:.95rem}
+.todo ul{list-style:none;margin:10px 0 0;padding:0;font-size:.9rem}
+.todo li{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.todo li i{width:8px;height:8px;border-radius:50%;background:var(--grey);margin-top:8px}.todo li.hot i{background:var(--orange)}
+.cap{font-size:.9rem;color:var(--dim);margin-top:16px}
+@media (max-width:900px){.screen .body{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="morning" id="morning">
+  <div class="wrap">
+    <p class="eyebrow">What the manager sees</p>
+    <h2>The whole plant, every morning, on one page.</h2>
+    <p class="lead">Management never asked for another register. They asked to see the day without walking the bays or phoning the store. This page is built from the same scans that feed the invoices, so it is never a different version of the truth.</p>
+    <div class="screen">
+      <div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">Kibos Paper · Morning page · Monday 14 Dec 2026</span></div>
+      <div class="body">
+        <div>
+          <div class="tiles">
+            <div class="tile"><div class="k">In the warehouse</div><div class="v">186 reels</div><div class="s">412 tonnes</div></div>
+            <div class="tile"><div class="k">With the carton line</div><div class="v">24 reels</div><div class="s">54 tonnes</div></div>
+            <div class="tile"><div class="k">With the bag line</div><div class="v">11 reels</div><div class="s">22 tonnes</div></div>
+            <div class="tile"><div class="k">Waiting for the lab</div><div class="v">7 reels</div><div class="s">not yet released</div></div>
+            <div class="tile warn"><div class="k">Blocked by the lab</div><div class="v">2 reels</div><div class="s">4 tonnes</div></div>
+            <div class="tile"><div class="k">Left today</div><div class="v">9 reels</div><div class="s">18.6 tonnes</div></div>
+            <div class="tile warn"><div class="k">Delivered, not yet invoiced</div><div class="v">3 notes</div><div class="s">finance to price</div></div>
+            <div class="tile"><div class="k">Cutting yield this week</div><div class="v">96.4%</div><div class="s">3.6% trim</div></div>
+          </div>
+          <div class="chart" id="chart"></div>
+          <p class="legend"><span><i style="background:var(--orange)"></i>Reels received</span><span><i style="background:#6b6b6b"></i>Reels dispatched</span></p>
+        </div>
+        <div class="todo">
+          <h4>Needs a decision this morning</h4>
+          <ul>
+            <li class="hot"><i></i><span>Bay C count on Friday: one reel on the sheet is not on the floor.</span></li>
+            <li class="hot"><i></i><span>One reel with no sticker was found in Bay A. Held at goods-in until someone identifies it.</span></li>
+            <li><i></i><span>Three delivery notes are confirmed and waiting for a price.</span></li>
+            <li><i></i><span>Weight on KP-24088 was corrected by the stores admin. The old figure is still on record.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Figures shown are an illustrative day. Reel numbers are examples.</p>
+  </div>
+</section>
+
+<style>
+.finding h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.fgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:40px;align-items:stretch}
+.fgrid .card{padding:28px}
+.fstory p{margin:12px 0 0;font-size:1rem}
+.fstory .so{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--orange-soft);border:1px solid rgba(255,106,33,.3);color:var(--white)}
+.fstory .so b{color:var(--orange);font-weight:500;display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;margin-bottom:6px}
+.shift h3{font-size:1rem;font-weight:500;color:var(--white)}
+.shift .k{font-size:.8rem;color:var(--dim);margin-top:2px}
+.cmp{margin-top:18px;display:grid;gap:14px}
+.cmp .row{display:grid;grid-template-columns:70px 1fr 64px;gap:12px;align-items:center;font-size:.9rem}
+.cmp .row .lab{color:var(--grey)}
+.cmp .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:6px}
+.cmp .day i{background:#6b6b6b}.cmp .night i{background:var(--orange)}
+.cmp .v{text-align:right;color:var(--white);font-family:var(--mono);font-size:.88rem}
+.cmp .t{font-size:.8rem;color:var(--dim);margin-top:4px}
+.cmp .block{padding-top:14px;border-top:1px solid var(--line)}
+.cmp .block:first-child{padding-top:0;border-top:0}
+.fcap{font-size:.82rem;color:var(--dim);margin-top:16px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section class="finding" id="finding">
+  <div class="wrap">
+    <p class="eyebrow">A finding nobody expected</p>
+    <h2>The scans showed night-shift paper was wetter, and it cost yield.</h2>
+    <p class="lead">Once every reel carried its own lab results and the time it was made, patterns appeared that nobody could see on paper registers.</p>
+    <div class="fgrid">
+      <article class="card fstory">
+        <h3 style="font-size:1.25rem">What the data said</h3>
+        <p>Every reel now has a moisture reading from the lab, a production time from the machine, and a cutting result from the slitter, all tied to the same number. Put side by side over a few weeks, the picture was clear: reels made on the night shift ran noticeably higher in moisture, and those same reels lost more at the cutter and the carton line as trim, breaks and rejects.</p>
+        <p>Before the system, the lab had moisture figures and the cutter had yield figures, but they lived in different books under different reel numbers. Nobody could join them.</p>
+        <div class="so"><b>What the plant did</b>The production plan was changed to run less paper at night and more in the day. Cutting yield moved up and stayed up. It cost nothing to implement; it was a scheduling decision made on evidence rather than opinion.</div>
+      </article>
+      <article class="card shift">
+        <h3>Day shift vs night shift</h3>
+        <div class="k">Illustrative figures showing the pattern. Swap in the plant's own.</div>
+        <div class="cmp">
+          <div class="block">
+            <div class="t" style="margin:0 0 8px">Moisture at the lab</div>
+            <div class="row day"><span class="lab">Day</span><div class="bar"><i style="width:58%"></i></div><span class="v">7.6%</span></div>
+            <div class="row night" style="margin-top:8px"><span class="lab">Night</span><div class="bar"><i style="width:74%"></i></div><span class="v">8.9%</span></div>
+          </div>
+          <div class="block">
+            <div class="t" style="margin:0 0 8px">Paper lost at the cutter (trim, breaks, rejects)</div>
+            <div class="row day"><span class="lab">Day</span><div class="bar"><i style="width:42%"></i></div><span class="v">3.2%</span></div>
+            <div class="row night" style="margin-top:8px"><span class="lab">Night</span><div class="bar"><i style="width:80%"></i></div><span class="v">6.1%</span></div>
+          </div>
+          <div class="block">
+            <div class="t" style="margin:0 0 8px">Share of paper made at night</div>
+            <div class="row night"><span class="lab">Before</span><div class="bar"><i style="width:45%"></i></div><span class="v">45%</span></div>
+            <div class="row day" style="margin-top:8px"><span class="lab">After</span><div class="bar"><i style="width:25%"></i></div><span class="v">25%</span></div>
+          </div>
+        </div>
+        <p class="fcap">Almost twice the loss at night. Three points of yield on a mill's output is a lot of paper. See the money section below.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.results h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.grid6 .card{padding:26px;min-height:200px}
+.grid6 .n{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.grid6 h3{font-size:1.25rem;margin-top:10px}
+.grid6 p{margin:10px 0 0;font-size:.95rem}
+.grid6 .was{margin-top:14px;font-size:.84rem;color:var(--dim)}.grid6 .was b{color:var(--white);font-weight:500}
+.money{margin-top:40px;padding:32px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+.mhead{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+.mhead h3{font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem);margin-top:12px}
+.mlead{margin:12px 0 0;font-size:.98rem;max-width:40em}
+.mtotal{min-width:240px;padding:20px 22px;border-radius:16px;background:var(--bg);border:1px solid var(--line2)}
+.mtotal .k{font-size:.78rem;color:var(--dim)}.mtotal .v{color:var(--orange);font-size:2.2rem;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:6px}.mtotal .s{font-size:.8rem;color:var(--grey);margin-top:6px}
+.mtable{margin-top:26px;overflow-x:auto}
+.mtable table{width:100%;border-collapse:collapse;min-width:720px;font-size:.93rem}
+.mtable th{text-align:left;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 14px 12px;border-bottom:1px solid var(--line2);font-weight:400}
+.mtable td{padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.mtable td b{color:var(--white);font-weight:500;display:block}.mtable td span{display:block;font-size:.82rem;color:var(--dim);margin-top:2px}
+.mtable td.num{text-align:right;white-space:nowrap;color:var(--white)}
+.mtable tr.hl td{background:var(--orange-soft)}.mtable tr.hl td.num{color:var(--orange)}
+.mtable tfoot td{border-bottom:0;font-weight:500;color:var(--white);padding-top:18px}
+.mfine{font-size:.82rem;color:var(--dim);margin:18px 0 0}
+@media (max-width:860px){.mhead{grid-template-columns:1fr}.money{padding:22px}}
+.honest{margin-top:20px;padding:28px;border-radius:18px;background:var(--orange-soft);border:1px solid rgba(255,106,33,.3)}
+.honest h3{font-size:1.1rem}
+.honest p{margin:10px 0 0;font-size:1rem}
+@media (max-width:900px){.grid6{grid-template-columns:1fr 1fr}}@media (max-width:560px){.grid6{grid-template-columns:1fr}}
+</style>
+<section class="results" id="results">
+  <div class="wrap">
+    <p class="eyebrow">What changed</p>
+    <h2>Less retyping. Fewer arguments. A manager who can see.</h2>
+    <p class="lead">These are early figures from the people at the store, the lab and dispatch, not a finance audit. Nobody lost their job to this. The win is time given back and mistakes that no longer happen.</p>
+    <div class="grid6">
+      <div class="card"><div class="n">01</div><h3>Registering a reel</h3><p>Type it once, print the sticker, done.</p><div class="was">Was 8–12 minutes · <b>now about 3</b></div></div>
+      <div class="card"><div class="n">02</div><h3>Finding a reel's history</h3><p>Scan it, or type its number. Everything it ever did is on one screen.</p><div class="was">Was 20–40 minutes · <b>now under a minute</b></div></div>
+      <div class="card"><div class="n">03</div><h3>Making a delivery note</h3><p>Scan the reels onto the order. The note writes itself and checks the grade.</p><div class="was">Was 25–40 minutes of typing · <b>now 8–12</b></div></div>
+      <div class="card"><div class="n">04</div><h3>Sending a reel twice</h3><p>It used to happen often enough to cause a row with a customer.</p><div class="was">Now · <b>stopped at the scan, every time</b></div></div>
+      <div class="card"><div class="n">05</div><h3>Counting a bay</h3><p>Scan the racks, and the gaps are listed the same day.</p><div class="was">Was most of a shift · <b>now a morning</b></div></div>
+      <div class="card"><div class="n">06</div><h3>Clerk time on paperwork</h3><p>Store and dispatch each spent hours a day on registers.</p><div class="was">Now · <b>1–2 hours a day given back</b></div></div>
+    </div>
+    <div class="money">
+      <div class="mhead">
+        <div><p class="eyebrow">What the time and the paper are worth</p><h3>Roughly KES 8 to 12 million a year, on our assumptions.</h3><p class="mlead">An approximate scale, not an audited figure. Every line shows the assumption behind it, so the plant can put in its own numbers and get its own total.</p></div>
+        <div class="mtotal"><div class="k">Approximate annual value</div><div class="v">KES 8–12M</div><div class="s">≈ USD 60–90k · most of it from yield</div></div>
+      </div>
+      <div class="mtable">
+        <table>
+          <thead><tr><th>Where the value comes from</th><th>How we counted it</th><th>Per month</th><th>Per year</th></tr></thead>
+          <tbody>
+            <tr><td><b>Fewer hours on paperwork</b><span>Delivery notes, registrations, history lookups, bay counts</span></td><td>About 280 hours a month given back across store and dispatch, at a loaded cost of ~KES 350 an hour. The team handles more with the same people.</td><td class="num">KES 0.1M</td><td class="num">KES 1.2M</td></tr>
+            <tr><td><b>Reels no longer lost or sent twice</b><span>Stopped at the scan</span></td><td>One reel a month that used to leave unbilled or go missing. A 1.8-tonne reel at ~KES 65 per kg is about KES 115,000.</td><td class="num">KES 0.1M</td><td class="num">KES 1.4M</td></tr>
+            <tr><td><b>Smaller stock difference</b><span>From a monthly argument to tenths of a percent</span></td><td>About 0.3 percentage points of ~550 tonnes a month that no longer go unexplained, at ~KES 65 per kg.</td><td class="num">KES 0.1M</td><td class="num">KES 1.3M</td></tr>
+            <tr class="hl"><td><b>Better cutting yield</b><span>Less night production, drier paper</span></td><td>Around 1.5 points more saleable paper on ~550 tonnes a month is ~8 tonnes a month that used to be trim and rejects, at ~KES 65 per kg.</td><td class="num">KES 0.5M</td><td class="num">KES 6.4M</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total, approximate</td><td class="num">≈ KES 0.9M</td><td class="num">≈ KES 10M</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="mfine">Assumptions: ~88 reels received and ~85 dispatched a week; ~550 tonnes through the plant a month; ~KES 65 per kg average selling price; ~KES 350 per hour loaded clerical cost. Hours are time given back, not people removed. Change any of these and the total moves with it.</p>
+    </div>
+    <div class="honest">
+      <h3>The honest version</h3>
+      <p>The paperwork savings on their own are modest: a bit less overtime, fewer reels written off, shorter phone calls with customers about what was on the lorry. Stickers are a new cost, so stationery was not the saving. The money is in the yield finding, which only became visible because every reel finally had one number. And the change a manager feels first is simpler than any of this: they can see the plant without calling anyone.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin-top:14px}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.phases .card{padding:24px;background:var(--bg);min-height:250px;display:flex;flex-direction:column}
+.phases .card.hl{border-color:rgba(255,106,33,.6)}
+.phases .n{font-family:var(--mono);font-size:.72rem;color:var(--orange);letter-spacing:.1em}
+.phases h3{font-size:1.2rem;margin-top:12px}
+.phases p{margin:10px 0 0;font-size:.95rem;flex:1}
+.phases .meta{margin-top:18px;font-size:.8rem;color:var(--dim)}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.kit .card{padding:18px;background:var(--bg)}
+.kit .k{color:var(--white);font-weight:500;font-size:.95rem}.kit p{margin:6px 0 0;font-size:.86rem}
+@media (max-width:900px){.phases,.kit{grid-template-columns:1fr 1fr}}@media (max-width:560px){.phases,.kit{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How the project ran</p>
+    <h2>The business case came first. The software followed.</h2>
+    <p class="lead">The same four steps we use on every project. No new accounting system, no six-month rollout, no separate training course.</p>
+    <div class="phases">
+      <div class="card"><div class="n">01 / FIND</div><h3>Find the bottleneck</h3><p>A week at the plant watching reels move. The bottleneck was not the machines. It was that nobody could say which reel was which.</p><div class="meta">1 week on site</div></div>
+      <div class="card"><div class="n">02 / PRICE</div><h3>Put a number on it</h3><p>Hours lost retyping, reels lost or double-shipped, the monthly stock argument. Written up as a business case with the payback.</p><div class="meta">Written business case</div></div>
+      <div class="card hl"><div class="n">03 / BUILD</div><h3>Build it into the operation</h3><p>The reel ledger, the scanners and printers, the sticker design, and the link into finance. Installed on the plant's own server and tested on real reels with the real team.</p><div class="meta">Fixed price</div></div>
+      <div class="card"><div class="n">04 / PROVE</div><h3>Prove it every month</h3><p>The figures above are the first report. We check them against what was promised and keep improving the system as the plant grows.</p><div class="meta">Monthly support</div></div>
+    </div>
+    <div class="kit">
+      <div class="card"><div class="k">Scanners</div><p>Handheld QR scanners at each desk, wireless ones in the warehouse.</p></div>
+      <div class="card"><div class="k">Printers and stickers</div><p>Thermal printers at the gate and the cutter. Tough coated stickers, because a mill floor is damp.</p></div>
+      <div class="card"><div class="k">Training</div><p>A morning at each desk, then a week with someone beside them.</p></div>
+      <div class="card"><div class="k">Where it runs</div><p>On Kibos's own server. The data never leaves the plant.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{padding:16px 16px 32px}
+.cta-box{position:relative;overflow:hidden;border-radius:24px;background:#ff6a21;text-align:center;padding:90px 24px}
+.cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0%,rgba(255,220,180,.5),rgba(255,106,33,0) 70%),radial-gradient(90% 60% at 50% 120%,rgba(18,18,18,.9),rgba(18,18,18,0) 70%)}
+.cta-box>*{position:relative}
+.cta-mark{display:flex;justify-content:center;margin-bottom:22px}.cta-mark svg{width:52px;height:52px;color:#fff;filter:drop-shadow(0 8px 24px rgba(0,0,0,.25))}
+.cta h2{font-size:clamp(2rem,1.4rem + 3vw,3.6rem);color:#fff}
+.cta p{color:rgba(255,255,255,.9);font-size:1.15rem;max-width:34em;margin:18px auto 0}
+.cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.cta .pill{border-color:rgba(255,255,255,.6)}.cta .pill.solid{background:#111;color:#fff;border-color:#111}
+.cta .fine{font-size:.9rem;color:rgba(255,255,255,.75);margin-top:22px}
+.foot{padding:28px 24px 40px;font-size:.82rem;color:var(--dim)}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.foot a{color:var(--grey)}.flogo{height:22px;width:auto;opacity:.7}
+@media (max-width:720px){.foot .wrap{grid-template-columns:1fr}.cta-box{padding:64px 20px}}
+</style>
+<section class="cta">
+  <div class="cta-box">
+    <div class="cta-mark"><svg class="picon" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"> <path fill="currentColor" d="M671.56,0H116.43c255.82,127.91,341.65,451.09,182.99,689.08l-76.05,114.08C173.58,877.84,89.76,922.7,0,922.7h0v157.3h157.3c0-89.76,44.86-173.58,119.55-223.37l114.08-76.05c237.98-158.66,561.17-72.83,689.08,182.99V408.44C1080,182.86,897.14,0,671.56,0Z"/> </svg></div>
+    <h2>Which part of your operation runs on memory?</h2>
+    <p>We spend a week with your team, put a figure on what the manual work is costing you, and only build if it pays for itself.</p>
+    <div class="btns"><a class="pill solid" href="mailto:saurabh@propulsion.world">Get your free business case</a><a class="pill" href="https://propulsion.world">See more work</a></div>
+    <p class="fine">saurabh@propulsion.world · Dubai and Bangalore · Clients in the UAE and Kenya</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p style="margin:0">Kibos Paper and Packaging Ltd, Miwani West, Kisumu County, Kenya, part of the Kibos Sugar group. Reel numbers and the morning page shown are illustrative. Operating figures are early estimates from the floor, not an audited result. Company context from the <a href="https://www.kibossugar.co.ke/about-us/profile/">Kibos Sugar group profile</a>.</p>
+    <div style="text-align:right"><a href="https://propulsion.world" aria-label="Propulsion" style="display:inline-block;color:var(--grey)"><svg class="plogo flogo" viewBox="0 452 930 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M98.52,460.78H17.08c37.53,18.77,50.12,66.18,26.85,101.09l-11.16,16.74C25.47,589.56,13.17,596.14,0,596.14h0v23.08h23.08c0-13.17,6.58-25.47,17.54-32.77l16.74-11.16c34.91-23.28,82.33-10.68,101.09,26.85v-81.44c0-33.09-26.83-59.92-59.92-59.92Z"/><path fill="currentColor" d="M198.05,590.1v-98.28h45.26c10.92,0,19.39,2.73,25.42,8.19,6.02,5.46,9.04,12.96,9.04,22.51s-3.01,16.95-9.04,22.45c-6.03,5.5-14.5,8.25-25.42,8.25h-28.39v36.88h-16.86ZM214.92,538.78h27.42c6.07,0,10.68-1.46,13.83-4.37,3.15-2.91,4.73-6.87,4.73-11.89s-1.58-9.08-4.73-11.95c-3.16-2.87-7.76-4.31-13.83-4.31h-27.42v32.52Z"/><path fill="currentColor" d="M295.6,590.1v-56.17h-8.37v-16.62h17.23v13.95h5.1c1.94-4.77,5.04-8.41,9.28-10.92,4.25-2.51,9.12-3.76,14.62-3.76h6.07v14.19h-6.79c-6.87,0-12.07,1.98-15.59,5.95-3.52,3.96-5.28,9.26-5.28,15.89v37.49h-16.26Z"/><path fill="currentColor" d="M381.87,591.56c-7.69,0-14.38-1.56-20.08-4.67-5.7-3.11-10.13-7.5-13.29-13.16-3.16-5.66-4.73-12.33-4.73-20.02s1.56-14.36,4.67-20.02c3.11-5.66,7.54-10.05,13.29-13.16,5.74-3.11,12.5-4.67,20.26-4.67s14.6,1.54,20.26,4.61c5.66,3.07,10.03,7.44,13.1,13.1,3.07,5.66,4.61,12.38,4.61,20.14s-1.56,14.38-4.67,20.08c-3.12,5.7-7.5,10.09-13.16,13.16-5.66,3.07-12.42,4.61-20.26,4.61ZM381.87,577.24c6.87,0,12.19-2.1,15.96-6.31,3.76-4.2,5.64-9.99,5.64-17.35s-1.88-13.1-5.64-17.23c-3.76-4.13-9.08-6.19-15.96-6.19s-12.09,2.08-15.89,6.25c-3.81,4.17-5.7,9.89-5.7,17.17s1.9,13.15,5.7,17.35c3.8,4.21,9.1,6.31,15.89,6.31Z"/><path fill="currentColor" d="M438.05,619.22v-85.29h-8.37v-16.62h17.23v11.53h5.09c2.43-4.2,5.78-7.42,10.07-9.64,4.29-2.22,9.42-3.34,15.41-3.34,7.35,0,13.6,1.56,18.74,4.67,5.13,3.11,9.06,7.5,11.77,13.16,2.71,5.66,4.06,12.33,4.06,20.02s-1.31,14.38-3.94,20.08c-2.63,5.7-6.43,10.09-11.41,13.16-4.97,3.07-10.94,4.61-17.9,4.61-5.5,0-10.29-1.07-14.38-3.22-4.09-2.14-7.22-5.2-9.4-9.16h-.49v40.04h-16.5ZM474.56,577.36c6.79,0,11.99-2.1,15.59-6.31,3.59-4.2,5.4-9.99,5.4-17.35s-1.8-13.14-5.4-17.35c-3.6-4.21-8.8-6.31-15.59-6.31-6.07,0-10.92,1.74-14.56,5.22-3.64,3.48-5.46,8.17-5.46,14.08v8.73c0,5.91,1.82,10.6,5.46,14.07,3.64,3.48,8.49,5.22,14.56,5.22Z"/><path fill="currentColor" d="M556.22,591.44c-9.7,0-17.25-2.63-22.62-7.89-5.38-5.26-8.07-12.42-8.07-21.48v-44.77h16.5v41.5c0,5.99,1.54,10.49,4.61,13.53,3.07,3.03,7.64,4.55,13.71,4.55s11.06-1.62,14.5-4.85c3.44-3.23,5.16-7.76,5.16-13.59v-41.13h16.5v56.18h8.37v16.62h-17.11v-11.52h-5.09c-2.75,4.21-6.27,7.4-10.56,9.58-4.29,2.18-9.59,3.28-15.9,3.28Z"/><path fill="currentColor" d="M619.8,590.1v-101.92h16.5v101.92h-16.5Z"/><path fill="currentColor" d="M684.83,591.56c-10.36,0-18.52-2.16-24.51-6.49-5.99-4.33-9.26-10.38-9.83-18.14h16.14c.56,3.97,2.39,6.92,5.46,8.86,3.07,1.94,7.52,2.91,13.35,2.91,10.03,0,15.04-2.99,15.04-8.98,0-2.43-.77-4.33-2.3-5.7-1.54-1.37-4.09-2.39-7.64-3.03l-16.14-3.03c-14-2.67-20.99-9.3-20.99-19.9,0-6.8,2.67-12.19,8.01-16.2,5.34-4,12.66-6.01,21.96-6.01s16.84,2.06,22.39,6.19c5.54,4.12,8.63,9.87,9.28,17.23h-15.9c-.89-3.72-2.65-6.47-5.28-8.25-2.63-1.78-6.41-2.67-11.34-2.67-4.37,0-7.73.73-10.07,2.18-2.35,1.46-3.52,3.56-3.52,6.31,0,2.02.74,3.66,2.24,4.92,1.49,1.25,3.86,2.2,7.09,2.85l16.26,3.16c7.36,1.38,12.74,3.74,16.14,7.1,3.4,3.36,5.09,7.87,5.09,13.53,0,7.28-2.67,12.96-8.01,17.05-5.34,4.09-12.99,6.13-22.93,6.13Z"/><path fill="currentColor" d="M737.61,508.57c-2.59,0-4.81-.91-6.67-2.73-1.86-1.82-2.79-4.06-2.79-6.73s.91-4.81,2.73-6.67c1.82-1.86,4.06-2.79,6.73-2.79s4.81.91,6.67,2.73c1.86,1.82,2.79,4.06,2.79,6.73s-.91,4.81-2.73,6.67c-1.82,1.86-4.07,2.79-6.73,2.79ZM729.36,590.1v-72.8h16.5v72.8h-16.5Z"/><path fill="currentColor" d="M798.52,591.56c-7.69,0-14.38-1.56-20.08-4.67-5.7-3.11-10.13-7.5-13.29-13.16-3.15-5.66-4.73-12.33-4.73-20.02s1.56-14.36,4.67-20.02c3.12-5.66,7.54-10.05,13.29-13.16,5.74-3.11,12.5-4.67,20.27-4.67s14.6,1.54,20.26,4.61c5.66,3.07,10.03,7.44,13.1,13.1,3.07,5.66,4.61,12.38,4.61,20.14s-1.56,14.38-4.67,20.08c-3.12,5.7-7.5,10.09-13.17,13.16-5.66,3.07-12.42,4.61-20.26,4.61ZM798.52,577.24c6.87,0,12.2-2.1,15.96-6.31,3.76-4.2,5.64-9.99,5.64-17.35s-1.88-13.1-5.64-17.23c-3.76-4.13-9.08-6.19-15.96-6.19s-12.09,2.08-15.89,6.25c-3.8,4.17-5.7,9.89-5.7,17.17s1.9,13.15,5.7,17.35c3.8,4.21,9.1,6.31,15.89,6.31Z"/><path fill="currentColor" d="M854.69,590.1v-56.17h-8.37v-16.62h17.23v11.53h5.09c2.59-4.13,6.05-7.3,10.38-9.52,4.32-2.22,9.56-3.34,15.72-3.34,9.7,0,17.29,2.73,22.75,8.19,5.46,5.46,8.19,12.76,8.19,21.9v44.04h-16.5v-41.13c0-5.99-1.6-10.56-4.79-13.71-3.2-3.15-7.91-4.73-14.14-4.73s-10.96,1.58-14.19,4.73c-3.23,3.16-4.85,7.73-4.85,13.71v41.13h-16.5Z"/></svg></a><p style="margin:10px 0 0">© 2026 Propulsion Artificial Intelligence Services L.L.C.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// Sticker QR
+(function(){try{const q=qrcode(0,"M");q.addData("KP-24081");q.make();document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){document.getElementById("qr").textContent="KP-24081";}})();
+// The one interaction: correct the weight, the sticker stays the same
+(function(){const r=document.getElementById("try-kg"),o=document.getElementById("try-out"),k=document.getElementById("s-kg"),t=document.getElementById("try-tag");const f=n=>new Intl.NumberFormat("en-KE").format(n)+" kg";let h;
+r.addEventListener("input",()=>{o.textContent=f(+r.value);k.textContent=f(+r.value);t.textContent="still KP-24081 · unchanged";clearTimeout(h);h=setTimeout(()=>t.textContent="unchanged",1600);});})();
+// Simple weekly chart
+(function(){const W=[{w:"16 Nov",r:86,d:79},{w:"23 Nov",r:91,d:88},{w:"30 Nov",r:84,d:90},{w:"7 Dec",r:88,d:85}];
+const w=600,h=200,pl=34,pb=26,pt=12,max=100,gw=(w-pl-10)/W.length,bw=gw*.28,y=v=>pt+(h-pt-pb)*(1-v/max);
+let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Reels received and dispatched per week, four weeks">`;
+[0,50,100].forEach(v=>{s+=`<line x1="${pl}" x2="${w-10}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2a"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;});
+W.forEach((k,i)=>{const x=pl+gw*i+gw/2;s+=`<rect x="${x-bw-2}" y="${y(k.r)}" width="${bw}" height="${y(0)-y(k.r)}" fill="#ff6a21" rx="3"/><rect x="${x+2}" y="${y(k.d)}" width="${bw}" height="${y(0)-y(k.d)}" fill="#6b6b6b" rx="3"/><text x="${x-bw/2-2}" y="${y(k.r)-5}" text-anchor="middle" fill="#ffd7a1">${k.r}</text><text x="${x+bw/2+2}" y="${y(k.d)-5}" text-anchor="middle">${k.d}</text><text x="${x}" y="${h-8}" text-anchor="middle">${k.w}</text>`;});
+s+=`</svg>`;document.getElementById("chart").innerHTML=s;})();
+</script>
+</body>
+</html>

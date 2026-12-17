@@ -1,0 +1,17 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/work/kibos-paper-and-packaging", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/work/kibos-paper-and-packaging", "destination": "/index.html" },
+    { "source": "/work/kibos-paper-and-packaging/", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://propulsion.world https://*.propulsion.world https://*.framer.app https://*.framer.website https://framer.com https://*.framer.com" }
+      ]
+    }
+  ]
+}
